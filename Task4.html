@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do App</title>
+<style>
+    body { font-family: Arial; text-align:center; padding:20px; background:#111; color:#fff; }
+    input { padding:8px; width:70%; border-radius:5px; border:none; }
+    button { padding:8px 12px; border:none; margin-left:5px; border-radius:5px; }
+    ul { list-style:none; padding:0; width:80%; margin:auto; }
+    li { background:#222; margin:8px 0; padding:10px; border-radius:5px; display:flex; justify-content:space-between; }
+</style>
+</head>
+
+<body>
+
+<h2>To-Do App</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addTask() {
+    let t = document.getElementById("task").value;
+    if (t === "") return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `${t} 
+        <span>
+            <button onclick="done(this)">✔</button>
+            <button onclick="del(this)">✖</button>
+        </span>`;
+    
+    document.getElementById("list").appendChild(li);
+    document.getElementById("task").value = "";
+}
+
+function done(btn) {
+    btn.parentElement.parentElement.style.textDecoration = "line-through";
+}
+
+function del(btn) {
+    btn.parentElement.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
